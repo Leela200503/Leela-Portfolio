@@ -2,24 +2,27 @@ import { useEffect, useRef, useState } from 'react'
 
 // --- Data ---
 const skills = [
-  { icon: '☕', title: 'Languages', tags: ['Java', 'JavaScript', 'SQL'] },
-  { icon: '⚙️', title: 'Backend', tags: ['Spring Boot', 'Microservices Architecture', 'REST APIs', 'Node.js', 'Express.js'] },
-  { icon: '🎨', title: 'Frontend', tags: ['React.js', 'Tailwind CSS', 'HTML', 'CSS'] },
-  { icon: '🗄️', title: 'Database', tags: ['MySQL', 'MongoDB', 'JDBC'] },
-  { icon: '🐳', title: 'DevOps & Tools', tags: ['Docker', 'Docker Compose', 'Git', 'GitHub', 'CI/CD (Basics)', 'Postman'] },
-  { icon: '🧠', title: 'Core Concepts', tags: ['Data Structures & Algorithms', 'OOP', 'DBMS', 'OS', 'JWT Auth'] },
+  { icon: '☕', title: 'Languages', tags: ['Java', 'JavaScript'] },
+  { icon: '⚙️', title: 'Backend', tags: ['Java', 'Spring Boot', 'REST APIs', 'JWT Authentication'] },
+  { icon: '🎨', title: 'Frontend', tags: ['React.js', 'HTML', 'CSS', 'JavaScript'] },
+  { icon: '🗄️', title: 'Database', tags: ['MySQL', 'DBMS'] },
+  { icon: '🐳', title: 'DevOps & Cloud', tags: ['Docker', 'Docker Compose', 'Kubernetes'] },
+  { icon: '🛠️', title: 'Tools & Frameworks', tags: ['Git', 'GitHub', 'Postman'] },
+  { icon: '🧠', title: 'Core Concepts', tags: ['Data Structures & Algorithms (DSA)', 'OOPs', 'SDLC', 'CRUD Operations', 'API Integration'] },
 ]
 
 const experience = [
   {
-    role: 'Java Full Stack Intern',
-    company: 'SkyllX',
-    date: 'Present',
+    role: 'Java Full Stack Developer Intern',
+    company: 'SkyIlX Technological Pvt. Ltd.',
+    date: 'Jan 2025 – Present',
     highlight: true,
     desc: [
-      'Developed backend modules using Java, JDBC, and MySQL',
-      'Built frontend components and improved UI responsiveness',
-      'Debugged and optimized application performance',
+      'Worked on Rainbow ERP, an enterprise web application, contributing to the dairy service module',
+      'Built and designed clean, user-friendly frontend screens for the dairy service using React.js',
+      'Developed secure backend REST APIs using Java and Spring Boot to handle dairy module data logic',
+      'Designed relational database tables in MySQL to manage and store all service records',
+      'Used Docker, Docker Compose, and Kubernetes to containerize and test microservices locally',
     ],
   },
   {
@@ -27,79 +30,83 @@ const experience = [
     company: 'Vault of Code (AICTE)',
     date: 'Dec 2025 – Jan 2026',
     highlight: false,
-    desc: ['Designed responsive web pages and fixed UI/UX issues', 'Improved website performance through debugging and optimization'],
+    desc: [
+      'Developed and optimized responsive, mobile-first web pages using HTML, CSS, and JavaScript',
+      'Engineered reusable UI modules to ensure UI consistency and code maintenance efficiencies',
+    ],
   },
   {
     role: 'Web Development Intern',
     company: 'CodSoft',
     date: 'Oct 2025 – Nov 2025',
     highlight: false,
-    desc: ['Developed landing pages and portfolio websites', 'Implemented mobile-friendly responsive design'],
+    desc: [
+      'Created modern landing pages and corporate web applications with semantic HTML and modular CSS',
+      'Managed cross-platform responsiveness ensuring seamless compatibility on mobile and desktop',
+    ],
   },
 ]
 
 const projects = [
   {
-    visual: 'docker', emoji: '🐳', badge: 'Microservices',
-    title: 'Student Management System',
-    subtitle: 'Dockerized Microservices Project',
-    desc: 'Built using Spring Boot, React.js, and MySQL with REST APIs for CRUD operations. Containerized using Docker & Docker Compose with multi-service architecture (frontend, backend, database). Focused on scalable deployment and system reliability.',
+    visual: 'docker', emoji: '💬', badge: 'Full Stack',
+    title: 'DevSnippet — Code Snippet Sharing Platform',
+    subtitle: 'React.js, Java, Spring Boot, MySQL',
+    desc: 'A social networking application for engineers to publish, view, and interact with syntax-highlighted code snippets. Built with complex state-driven components and a secure full-stack architecture.',
     bullets: [
-      'Built using Spring Boot, React.js, and MySQL',
-      'Designed REST APIs for CRUD operations',
-      'Containerized using Docker & Docker Compose',
-      'Implemented multi-service architecture (frontend, backend, database)',
-      'Focused on scalable deployment and system reliability',
+      'Engineered a social networking app for publishing & interacting with code snippets',
+      'Built complex state-driven components for interactive code posting systems',
+      'Full-stack: React.js frontend, Spring Boot backend, MySQL database',
     ],
-    tech: ['Spring Boot', 'React.js', 'MySQL', 'Docker', 'Docker Compose', 'Microservices'],
+    tech: ['React.js', 'Java', 'Spring Boot', 'MySQL'],
     links: [
-      { label: '📂 GitHub', href: 'https://github.com/Leela200503', secondary: false },
+      { label: '📂 GitHub →', href: 'https://github.com/Leela200503/DevSnippet.git', secondary: false },
     ],
   },
   {
     visual: 'ai', emoji: '🤖', badge: 'AI / ML',
-    title: 'AI Generated Media Detection',
-    subtitle: null,
-    desc: 'Developed React.js application for detecting AI-generated media. Integrated APIs for prediction and analysis with robust error handling and optimized UI performance.',
+    title: 'AI-Generated Media Detection App',
+    subtitle: 'JavaScript, External API Integration, CSS',
+    desc: 'A browser-based scanning platform to flag whether digital media is artificially synthesized by AI. Integrates third-party microservices for model predictions with async logic and graceful error handling.',
     bullets: [
-      'Developed React.js application for detecting AI-generated media',
-      'Integrated APIs for prediction and analysis',
-      'Implemented error handling and optimized UI performance',
+      'Detects whether digital media structures are AI-synthesized',
+      'Integrated third-party microservices for model predictions',
+      'Implemented async logic and graceful user error exceptions',
     ],
-    tech: ['React.js', 'REST API', 'Error Handling', 'Vercel'],
+    tech: ['JavaScript', 'External API Integration', 'CSS'],
     links: [
       { label: '🌐 Live Demo →', href: 'https://ai-generated-media-prediction-wvhf.vercel.app/', secondary: false },
       { label: '📂 GitHub ↗', href: 'https://github.com/Leela200503/AI-Generated-Media-Prediction', secondary: true },
     ],
   },
   {
-    visual: 'job', emoji: '💼', badge: 'Full Stack',
-    title: 'Job Portal Website',
-    subtitle: 'MERN Stack',
-    desc: 'Built full-stack job portal using MERN stack with user authentication and role-based access. Designed secure backend validation and robust data handling for integrity and security.',
+    visual: 'job', emoji: '🎓', badge: 'Full Stack',
+    title: 'Student Management System',
+    subtitle: 'React.js, Spring Boot, MySQL',
+    desc: 'A centralized full-stack system for administrators to perform comprehensive CRUD operations on educational data profiles, with interactive frontend forms connected to secure backend endpoints.',
     bullets: [
-      'Built full-stack job portal using MERN stack',
-      'Implemented authentication and role-based access',
-      'Designed secure backend validation and data handling',
+      'Centralized admin system for CRUD on complex educational data profiles',
+      'Connected interactive frontend forms directly to secure backend endpoints',
+      'Persisted object relationships inside a unified MySQL engine',
     ],
-    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT'],
-    links: [{ label: '📂 GitHub →', href: 'https://github.com/Leela200503/CodSoft-Job_Board', secondary: false }],
+    tech: ['Spring Boot', 'React.js', 'MySQL'],
+    links: [{ label: '📂 GitHub →', href: 'https://github.com/Leela200503/Student-Management-System-.git', secondary: false }],
   },
 ]
 
 const achievements = [
   { icon: '🥈', title: '2nd Place — CSS Battle', sub: 'Front-End Design Competition' },
-  { icon: '🏆', title: 'College Topper', sub: 'CGPA 9.0 — Academic Excellence' },
-  { icon: '💡', title: 'Hackathon Participant', sub: 'Code4Change & Hackabhigna (2025)' },
-  { icon: '🌐', title: 'Google Student Ambassador', sub: 'Recognition Award' },
+  { icon: '🏆', title: 'College Topper', sub: 'CGPA 9.12 — Academic Excellence' },
+  { icon: '💡', title: 'Hackathon Competitor', sub: 'Code4Change & Hackabhigna (2025)' },
+  { icon: '🌐', title: 'Google Student Ambassador', sub: 'Campus Technical Contributor' },
   { icon: '🎖️', title: 'NCC Certified', sub: 'National Cadet Corps' },
 ]
 
 const stats = [
-  { target: 9.00, label: 'CGPA', isFloat: true },
+  { target: 9.12, label: 'CGPA', isFloat: true },
   { target: 3, label: 'Internships', isFloat: false },
   { target: 3, label: 'Projects', isFloat: false },
-  { target: 5, label: 'Achievements', isFloat: false },
+  { target: 148, label: 'LeetCode', isFloat: false },
 ]
 
 // --- Hooks ---
@@ -245,76 +252,86 @@ function ResumeModal({ open, onClose }) {
             <div className="rp-contact">+91 9110898696 | leelashyavi@gmail.com | linkedin.com/in/leela-shyavi-b474b934a | github.com/Leela200503 | Bengaluru, Karnataka</div>
             <div className="rp-section">
               <div className="rp-section-title">Professional Summary</div>
-              Passionate Java Full Stack Developer with strong skills in building scalable web applications using Spring Boot, React.js, and Microservices architecture. Hands-on experience in developing REST APIs, deploying applications using Docker, and working with databases like MySQL and MongoDB.
+              Detail-oriented Java Full Stack Developer with hands-on experience designing, building, and deploying responsive web applications. Proven track record of developing enterprise-level ERP features and full-stack modules using Java, Spring Boot, React.js, and relational databases. Adept at managing containerized microservices with Docker and Kubernetes within a modern SDLC environment. Seeking an entry-level opportunity to contribute technical expertise and scale robust software solutions.
             </div>
             <div className="rp-section">
               <div className="rp-section-title">Technical Skills</div>
               <ul className="rp-list">
-                <li><strong>Languages:</strong> Java, JavaScript, SQL</li>
-                <li><strong>Frontend:</strong> HTML, CSS, Tailwind CSS, React.js</li>
-                <li><strong>Backend:</strong> Spring Boot, Node.js, Express.js, REST APIs, Microservices</li>
-                <li><strong>Database:</strong> MySQL, MongoDB</li>
-                <li><strong>DevOps &amp; Tools:</strong> Docker, Docker Compose, Git, GitHub, CI/CD Basics, Postman</li>
-                <li><strong>Concepts:</strong> DSA, OOP, DBMS, OS</li>
+                <li><strong>Languages:</strong> Java, JavaScript</li>
+                <li><strong>Frontend:</strong> HTML, CSS, JavaScript, React.js</li>
+                <li><strong>Backend:</strong> Java, Spring Boot, REST APIs, JWT Authentication</li>
+                <li><strong>Databases:</strong> MySQL, DBMS</li>
+                <li><strong>DevOps &amp; Cloud:</strong> Docker, Docker Compose, Kubernetes</li>
+                <li><strong>Tools &amp; Frameworks:</strong> Git, GitHub, Postman</li>
+                <li><strong>Core Concepts:</strong> DSA, OOPs, SDLC, CRUD Operations, API Integration</li>
               </ul>
             </div>
             <div className="rp-section">
               <div className="rp-section-title">Experience</div>
-              <div className="rp-item-title">Java Full Stack Intern – SkyllX | Present</div>
+              <div className="rp-item-title">Java Full Stack Developer Intern – SkyIlX Technological Pvt. Ltd. | Jan 2025 – Present</div>
               <ul className="rp-list">
-                <li>Developing backend modules using Java, JDBC, and MySQL</li>
-                <li>Building responsive UI components using HTML, CSS and JavaScript</li>
-                <li>Debugging and optimizing application performance</li>
+                <li>Worked on Rainbow ERP, contributing to the dairy service module</li>
+                <li>Built frontend screens for the dairy service using React.js</li>
+                <li>Developed backend REST APIs using Java and Spring Boot</li>
+                <li>Designed relational database tables in MySQL</li>
+                <li>Used Docker, Docker Compose, and Kubernetes to containerize microservices</li>
               </ul>
               <br />
               <div className="rp-item-title">Web Development Intern – Vault of Code (AICTE) | Dec 2025 – Jan 2026</div>
               <ul className="rp-list">
-                <li>Designed responsive web pages and fixed UI/UX issues</li>
-                <li>Improved website performance through debugging and optimization</li>
+                <li>Developed responsive, mobile-first web pages using HTML, CSS, and JavaScript</li>
+                <li>Engineered reusable UI modules for consistency and code maintainability</li>
               </ul>
               <br />
               <div className="rp-item-title">Web Development Intern – CodSoft | Oct 2025 – Nov 2025</div>
               <ul className="rp-list">
-                <li>Developed landing pages and portfolio websites</li>
-                <li>Implemented mobile-friendly responsive design</li>
+                <li>Created modern landing pages with semantic HTML and modular CSS</li>
+                <li>Managed cross-platform responsiveness for mobile and desktop</li>
               </ul>
             </div>
             <div className="rp-section">
               <div className="rp-section-title">Projects</div>
-              <div className="rp-item-title">Student Management System (Dockerized Microservices)</div>
+              <div className="rp-item-title">DevSnippet — Code Snippet Sharing Platform</div>
+              <div className="rp-item-sub">React.js, Java, Spring Boot, MySQL | github.com/Leela200503/DevSnippet.git</div>
               <ul className="rp-list">
-                <li>Developed a full-stack application using Spring Boot, React.js, and MySQL</li>
-                <li>Containerized using Docker and Docker Compose</li>
-                <li>Designed RESTful APIs for CRUD operations</li>
+                <li>Social networking app for engineers to publish and interact with syntax-highlighted code snippets</li>
+                <li>Built complex state-driven components for interactive code posting and UI layouts</li>
               </ul>
               <br />
-              <div className="rp-item-title">AI Generated Media Detection</div>
-              <div className="rp-item-sub">Live: ai-generated-media-prediction-wvhf.vercel.app</div>
+              <div className="rp-item-title">Student Management System</div>
+              <div className="rp-item-sub">React.js, Spring Boot, MySQL | github.com/Leela200503/Student-Management-System-.git</div>
               <ul className="rp-list">
-                <li>Built a React.js web application to detect AI-generated media</li>
-                <li>Integrated external APIs with robust error handling</li>
+                <li>Centralized full-stack system for CRUD operations on educational data profiles</li>
+                <li>Connected frontend forms to secure backend endpoints with unified MySQL data persistence</li>
               </ul>
               <br />
-              <div className="rp-item-title">Job Portal Website</div>
+              <div className="rp-item-title">AI-Generated Media Detection App</div>
+              <div className="rp-item-sub">JavaScript, External API Integration, CSS | Live: ai-generated-media-prediction-wvhf.vercel.app</div>
               <ul className="rp-list">
-                <li>Full-stack job portal using React.js, Node.js, Express.js, and MongoDB</li>
-                <li>Implemented user authentication and role-based access control</li>
+                <li>Browser-based platform to flag AI-synthesized digital media</li>
+                <li>Integrated third-party microservices for model predictions with async logic and error handling</li>
               </ul>
             </div>
             <div className="rp-section">
               <div className="rp-section-title">Achievements &amp; Certifications</div>
               <ul className="rp-list">
-                <li>2nd Place — CSS Battle (Front-End Design)</li>
-                <li>College Topper — CGPA 9.0</li>
-                <li>Hackathon Participant — Code4Change &amp; Hackabhigna (2025)</li>
-                <li>Google Student Ambassador Recognition</li>
-                <li>NCC Certified</li>
+                <li>2nd Place — CSS Battle (Front-End Design Competition)</li>
+                <li>Hackathon Competitor — Code4Change &amp; Hackabhigna (2025)</li>
+                <li>Google Student Ambassador &amp; Campus Technical Contributor</li>
+                <li>NCC Certified — National Cadet Corps</li>
+                <li>LeetCode — 148 problems solved</li>
               </ul>
             </div>
             <div className="rp-section">
               <div className="rp-section-title">Education</div>
               <div className="rp-item-title">Bachelor of Engineering (CSE) – VTU</div>
-              <div className="rp-item-sub">Government Engineering College Talakal, Koppal, KA | CGPA: 9.0 | 2022 – Present</div>
+              <div className="rp-item-sub">Government Engineering College Talakal, Koppal, KA | CGPA: 9.12/10.0 | 2022 – 2026</div>
+              <br />
+              <div className="rp-item-title">Pre-University (PCMB)</div>
+              <div className="rp-item-sub">Score: 82.5% | Completed 2022</div>
+              <br />
+              <div className="rp-item-title">SSLC (Secondary School)</div>
+              <div className="rp-item-sub">Score: 84.25% | Completed 2020</div>
             </div>
           </div>
         </div>
@@ -401,10 +418,10 @@ export default function App() {
             </p>
             <div className="about-highlights">
               {[
-                { icon: '🐳', text: <>Containerized full-stack apps with <strong>Docker & Docker Compose</strong>, implementing multi-service microservices architecture for scalable deployments.</> },
-                { icon: '⚡', text: <>Experienced in <strong>Spring Boot REST APIs</strong>, JWT authentication, CORS handling, and production-level error management.</> },
-                { icon: '🏆', text: <>College Topper with <strong>CGPA 9.0</strong>, active hackathon participant, and recognized Google Student Ambassador.</> },
-                { icon: '🧩', text: <>Consistent DSA practitioner on <strong>LeetCode</strong> — solving problems to sharpen algorithmic thinking and interview readiness.</> },
+                { icon: '🐳', text: <>Containerized enterprise apps with <strong>Docker, Docker Compose & Kubernetes</strong>, building microservice-based ERP modules for production use.</> },
+                { icon: '⚡', text: <>Experienced in <strong>Spring Boot REST APIs</strong>, JWT authentication, and enterprise ERP development on a real-world platform (Rainbow ERP).</> },
+                { icon: '🏆', text: <>College Topper with <strong>CGPA 9.12</strong>, active hackathon competitor, and recognized Google Student Ambassador.</> },
+                { icon: '🧩', text: <>Consistent DSA practitioner on <strong>LeetCode (148 solved)</strong> — sharpening algorithmic thinking and interview readiness.</> },
               ].map((item, i) => (
                 <div key={i} className="about-highlight-item">
                   <span className="ahi-icon">{item.icon}</span>
@@ -515,10 +532,10 @@ export default function App() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem' }}>
             {[
-              { icon: '☕', title: 'Strong Backend in Java & Spring Boot', desc: 'Hands-on experience building RESTful APIs, microservices, and scalable backend systems using Java and Spring Boot — with a focus on clean, maintainable code.' },
-              { icon: '🐳', title: 'Docker & Deployment Experience', desc: 'Real-world experience containerizing full-stack applications using Docker and Docker Compose, implementing multi-service architecture for reliable production deployments.' },
-              { icon: '🧠', title: 'Problem-Solving (DSA + Debugging)', desc: 'Consistent LeetCode practitioner with strong algorithmic thinking. Experienced in debugging complex production-level issues and optimizing application performance.' },
-              { icon: '🚀', title: 'Full-Stack Production-Ready Apps', desc: 'Ability to design and build end-to-end applications — from React.js frontends to Spring Boot backends — that are scalable, secure, and ready for real-world use.' },
+              { icon: '☕', title: 'Strong Backend in Java & Spring Boot', desc: 'Hands-on experience building RESTful APIs and enterprise ERP modules using Java and Spring Boot — with real-world deployment on a production platform (Rainbow ERP at SkyIlX).' },
+              { icon: '🐳', title: 'Docker, Kubernetes & Deployment', desc: 'Real experience containerizing full-stack applications using Docker, Docker Compose, and Kubernetes — deploying microservices for an enterprise-level ERP system.' },
+              { icon: '🧠', title: 'Problem-Solving (DSA + Debugging)', desc: 'Active LeetCode practitioner with 148 problems solved and strong algorithmic thinking. Experienced in debugging and optimizing production-level applications.' },
+              { icon: '🚀', title: 'Full-Stack Production-Ready Apps', desc: 'Ability to build end-to-end applications — from React.js frontends to Spring Boot backends with MySQL — that are scalable, secure, and ready for real-world use.' },
             ].map((item, i) => (
               <AnimatedItem key={i} className="skill-card" delay={i * 120}>
                 <div className="skill-card-icon">{item.icon}</div>
@@ -561,8 +578,8 @@ export default function App() {
             <div>
               <div className="edu-degree">Bachelor of Engineering<br />Computer Science & Engineering</div>
               <div className="edu-institution">VTU — Visvesvaraya Technological University</div>
-              <div className="edu-detail">Government Engineering College Talakal, Koppal, Karnataka | 2022 – Present</div>
-              <div className="cgpa-badge">⭐ CGPA: 9.0 — College Topper</div>
+              <div className="edu-detail">Government Engineering College Talakal, Koppal, Karnataka | 2022 – 2026</div>
+              <div className="cgpa-badge">⭐ CGPA: 9.12 — College Topper</div>
             </div>
           </div>
         </div>
